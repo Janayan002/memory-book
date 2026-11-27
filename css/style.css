@@ -1,0 +1,301 @@
+/* ==========================================================
+   Objects — a memory book
+   ========================================================== */
+
+:root {
+  --paper: #eeece7;
+  --card: #f6f5f1;
+  --ink: #2a2825;
+  --ink-soft: #6f6b65;
+  --ink-faint: #a7a39c;
+  --grain: #8e8c88;
+  --accent: #c43a2c;
+
+  --mono: "Courier Prime", "Courier New", monospace;
+  --label: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --gutter: clamp(16px, 3vw, 40px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px var(--gutter);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topbar__mark { text-decoration: none; }
+.topbar__mark span { color: var(--ink-soft); }
+
+.topbar__nav { display: flex; gap: clamp(12px, 2.5vw, 32px); }
+.topbar__nav a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.topbar__nav a:hover { border-color: currentColor; }
+.topbar__add { color: var(--accent); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.hero__title {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 36vw, 560px);
+  margin-top: -40px;           /* let the loops ride up under the top bar */
+  margin-bottom: -48px;        /* and the descenders drift down behind the text */
+  cursor: crosshair;
+  /* long script tails fade out instead of being chopped off */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+
+.hero__meta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr auto auto;
+  align-items: end;
+  gap: 24px 48px;
+  padding: 0 var(--gutter);
+  margin-top: 8px;
+}
+
+.hero__lede {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+}
+
+.hero__stats {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+}
+.hero__stats div { display: grid; }
+.hero__stats dt {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hero__stats dd {
+  margin: 0;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__actions { display: flex; gap: 10px; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn--ink { background: var(--ink); color: var(--paper); }
+.btn--ink:hover { background: transparent; color: var(--ink); }
+
+/* Tick-mark ruler, borrowed from the index page */
+.ruler {
+  height: 14px;
+  margin: 40px var(--gutter) 0;
+  border-bottom: 1px solid var(--ink-faint);
+  background:
+    repeating-linear-gradient(to right, var(--ink-faint) 0 1px, transparent 1px 100%) left bottom / calc(100% / 12) 14px no-repeat,
+    repeating-linear-gradient(to right, var(--ink-faint) 0 1px, transparent 1px calc(100% / 48)) left bottom / 100% 6px no-repeat;
+}
+
+/* ---------- Collection (grainy table) ---------- */
+
+.collection {
+  padding: clamp(24px, 5vw, 64px) var(--gutter) clamp(48px, 8vw, 120px);
+  background-color: var(--grain);
+  /* Salt-and-pepper grain, like a photocopier bed */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.collage {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 44px;
+  gap: 14px;
+}
+
+/* Placement echoes the reference: one big sheet, tall strips, small notes */
+.card:nth-child(1) { grid-column: 1 / span 5;  grid-row: 1 / span 11; }
+.card:nth-child(2) { grid-column: 7 / span 2;  grid-row: 1 / span 10; }
+.card:nth-child(3) { grid-column: 9 / span 3;  grid-row: 5 / span 11; }
+.card:nth-child(4) { grid-column: 6 / span 3;  grid-row: 11 / span 6; }
+.card:nth-child(5) { grid-column: 1 / span 5;  grid-row: 13 / span 7; }
+.card:nth-child(6) { grid-column: 8 / span 3;  grid-row: 17 / span 6; }
+
+/* ---------- Object card ---------- */
+
+.card {
+  position: relative;
+  --blur: 6px;
+  --halo: 18px;
+}
+
+.card__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fbfaf8 0%, var(--card) 55%, #ebe9e4 100%);
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 10px 24px -14px rgba(0,0,0,.45);
+  text-decoration: none;
+  color: var(--ink);
+  overflow: hidden;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+}
+
+.card__object {
+  position: absolute;
+  inset: 14% 12%;
+  display: grid;
+  place-items: center;
+}
+
+.card__object svg,
+.card__object img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* blur = the object itself; the drop-shadow adds the soft halo
+     you see on a photogram, where light leaks around the edges */
+  filter: grayscale(1) blur(var(--blur)) drop-shadow(0 0 var(--halo) rgba(40, 38, 35, .6));
+  opacity: .82;
+  mix-blend-mode: multiply;
+  transition: filter .9s cubic-bezier(.2,.7,.2,1);
+}
+
+/* The object surfaces as you look at it */
+.card:hover,
+.card:focus-within { --blur: 1.4px; --halo: 3px; z-index: 1; }
+.card:hover .card__link,
+.card__link:focus-visible {
+  transform: translateY(-3px) rotate(-.4deg);
+  box-shadow: 0 2px 2px rgba(0,0,0,.08), 0 22px 40px -18px rgba(0,0,0,.55);
+}
+.card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.card__name,
+.card__note,
+.card__no {
+  position: absolute;
+  margin: 0;
+  font-family: var(--label);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+
+.card__name { top: 12px; left: 14px; }
+
+.card__note {
+  color: var(--ink);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  opacity: .82;
+  transition: opacity .5s;
+}
+
+.card__no {
+  right: 12px;
+  bottom: 10px;
+  font-family: var(--mono);
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.card:hover .card__no,
+.card:focus-within .card__no { opacity: 1; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 20px var(--gutter);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.footer p { margin: 0; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero__meta { grid-template-columns: 1fr auto; }
+  .hero__actions { grid-column: 1 / -1; }
+
+  .collage { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 40px; gap: 12px; }
+  .card:nth-child(1) { grid-column: 1 / span 4; grid-row: 1 / span 9; }
+  .card:nth-child(2) { grid-column: 5 / span 2; grid-row: 2 / span 9; }
+  .card:nth-child(3) { grid-column: 4 / span 3; grid-row: 11 / span 9; }
+  .card:nth-child(4) { grid-column: 1 / span 3; grid-row: 10 / span 6; }
+  .card:nth-child(5) { grid-column: 1 / span 6; grid-row: 20 / span 6; }
+  .card:nth-child(6) { grid-column: 1 / span 3; grid-row: 16 / span 4; }
+}
+
+@media (max-width: 560px) {
+  .topbar__mark span,
+  .hide-sm { display: none; }
+  .topbar__nav a:not(.topbar__add) { display: none; }
+  .hero__title { margin-top: -16px; }
+  .hero__meta { grid-template-columns: 1fr; }
+  .hero__lede { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
