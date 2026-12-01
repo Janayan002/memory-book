@@ -46,7 +46,8 @@ a { color: inherit; }
 /* ---------- Top bar ---------- */
 
 .topbar {
-  position: relative;
+  position: absolute;   /* floats over the title, so the letters run up behind it */
+  top: 0; left: 0; right: 0;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -81,7 +82,7 @@ a { color: inherit; }
   display: block;
   width: 100%;
   height: clamp(240px, 36vw, 560px);
-  margin-top: -40px;           /* let the loops ride up under the top bar */
+  margin-top: 0;               /* starts at the very top of the page, under the header */
   margin-bottom: -48px;        /* and the descenders drift down behind the text */
   cursor: crosshair;
   /* long script tails fade out instead of being chopped off */
@@ -291,7 +292,7 @@ a { color: inherit; }
   .topbar__mark span,
   .hide-sm { display: none; }
   .topbar__nav a:not(.topbar__add) { display: none; }
-  .hero__title { margin-top: -16px; }
+  .hero__title { margin-top: 0; }
   .hero__meta { grid-template-columns: 1fr; }
   .hero__lede { font-size: 14px; }
 }

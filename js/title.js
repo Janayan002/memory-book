@@ -102,7 +102,8 @@ function build() {
 
   const m = g.measureText(TITLE);
   const textH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-  const y = (H - textH) / 2 + m.actualBoundingBoxAscent;
+  // sit a little high so the top loops rise up behind the header
+  const y = (H - textH) / 2 + m.actualBoundingBoxAscent - H * 0.04;
 
   g.fillStyle = INK;
   g.textAlign = 'center';
