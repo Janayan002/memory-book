@@ -1,15 +1,15 @@
 /* ----------------------------------------------------------
-   Landing collage
+   The objects in the book (shared by every page of the site)
 
    PLACEHOLDERS: these objects are rough SVG drawings so the
-   layout has something to show. Swap each `art` for a real
+   pages have something to show. Swap each `art` for a real
    photo (`image: 'img/chair.jpg'`) once you have them. The blur
    is done in CSS, so a photo gets the same treatment.
    ---------------------------------------------------------- */
 
 const ink = '#2b2926';
 
-const art = {
+export const art = {
   chair: `
     <svg viewBox="0 0 200 300" aria-hidden="true">
       <g fill="${ink}">
@@ -97,7 +97,7 @@ const art = {
     </svg>`,
 };
 
-const objects = [
+export const objects = [
   {
     name: 'Kitchen chair', art: art.chair,
     notes: [
@@ -130,17 +130,3 @@ const objects = [
     notes: [['bird counts, 2019', 30, 22], ["Dad's", 78, 40], ['clicks too loud', 66, 90]],
   },
 ];
-
-const list = document.getElementById('collage');
-
-list.innerHTML = objects.map((o, i) => `
-  <li class="card">
-    <a class="card__link" href="#" aria-label="${o.name}, object ${String(i + 1).padStart(3, '0')}">
-      <div class="card__object">${o.image ? `<img src="${o.image}" alt="">` : o.art}</div>
-      <p class="card__name">${o.name}</p>
-      ${o.notes.map(([t, x, y]) => `<p class="card__note" style="left:${x}%;top:${y}%">${t}</p>`).join('')}
-      <p class="card__no">OBJ. ${String(i + 1).padStart(3, '0')}</p>
-    </a>
-  </li>`).join('');
-
-document.getElementById('object-count').textContent = String(objects.length).padStart(3, '0');

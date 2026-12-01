@@ -13,43 +13,59 @@
 </head>
 <body>
 
-  <header class="topbar">
+  <header class="topbar reveal" style="--delay: 1.2s">
     <a class="topbar__mark" href="./">Objects <span>— a memory book</span></a>
     <nav class="topbar__nav" aria-label="Main">
-      <a href="#collection">Index</a>
-      <a href="#collection">Book</a>
-      <a href="#collection" class="topbar__add">+ Add an object</a>
+      <a href="#bind">Index</a>
+      <a href="#bind">Book</a>
+      <a href="#bind" class="topbar__add">+ Add an object</a>
     </nav>
   </header>
 
   <main>
+    <!-- 1. Intro: the title surfaces, then the words fade in one line at a time -->
     <section class="hero" aria-labelledby="site-title">
       <!-- The real heading, for screen readers and search engines.
            The visible title is drawn on the canvas below by js/title.js. -->
       <h1 id="site-title" class="visually-hidden">Objects</h1>
       <canvas class="hero__title" id="title-canvas" aria-hidden="true"></canvas>
 
-      <div class="hero__meta">
-        <p class="hero__lede">
-          Photograph a thing you've kept. Write down why.<br>
-          It goes into the book slightly out of focus,<br class="hide-sm"> the way memories are.
-        </p>
-        <dl class="hero__stats">
-          <div><dt>Vol.</dt><dd>01</dd></div>
-          <div><dt>Objects</dt><dd id="object-count">006</dd></div>
-          <div><dt>Since</dt><dd>2026</dd></div>
-        </dl>
-        <div class="hero__actions">
-          <a class="btn btn--ink" href="#collection">Open the book</a>
-          <a class="btn" href="#collection">Add an object</a>
-        </div>
-      </div>
+      <p class="hero__lede">
+        <span class="reveal" style="--delay: 1.8s">Photograph a thing you've kept.</span>
+        <span class="reveal" style="--delay: 2.4s">Write down why.</span>
+        <span class="reveal" style="--delay: 3.0s">It goes into the book slightly out of focus, the way memories are.</span>
+      </p>
 
-      <div class="ruler" aria-hidden="true"></div>
+      <a class="scroll-cue reveal" style="--delay: 3.8s" href="#bind">Scroll</a>
     </section>
 
-    <section class="collection" id="collection" aria-label="Objects in the book">
-      <ol class="collage" id="collage"></ol>
+    <!-- 2. Scroll story: loose pages gather, get stitched, and a cover closes over them.
+         The section is several screens tall; the stage inside sticks to the
+         viewport while js/binding.js turns scroll position into animation. -->
+    <section class="bind" id="bind" aria-label="The objects, bound into a book">
+      <div class="bind__stage">
+        <div class="bind__book" id="book">
+          <div class="cover" id="cover" aria-hidden="true">
+            <div class="cover__face cover__front">
+              <span class="cover__vol">Vol. 01</span>
+              <span class="cover__title">Objects</span>
+              <span class="cover__count"><span id="cover-count">006</span> objects</span>
+            </div>
+            <div class="cover__face cover__back"></div>
+          </div>
+          <svg class="stitch" id="stitch" viewBox="0 0 20 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10 70 V130 M10 170 V230 M10 270 V330" pathLength="1"/>
+          </svg>
+        </div>
+
+        <div class="bind__end" id="bind-end">
+          <p><span id="end-count">Six</span> objects, bound.</p>
+          <div class="bind__actions">
+            <a class="btn btn--ink" href="#bind">Open the book</a>
+            <a class="btn" href="#bind">Add an object</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -58,6 +74,6 @@
   </footer>
 
   <script type="module" src="js/title.js"></script>
-  <script type="module" src="js/collage.js"></script>
+  <script type="module" src="js/binding.js"></script>
 </body>
 </html>
