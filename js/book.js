@@ -3,15 +3,13 @@
 
    The book is a stack of leaves hinged at the spine. Each leaf
    has a front (seen on the right) and a back (seen on the left
-   once the leaf is turned):
+   once the leaf is turned). The pages run in reading order:
 
-     leaf 0      cover            | index, left half
-     leaf 1      index, right     | object 1, left page
-     leaf k+1    object k, right  | object k+1, left page
-     last leaf   last obj, right  | end page
+     cover · index (a spread) · one page per object · last page
 
-   So the book opens on an index of the objects, and every
-   spread after it is one object with what you wrote about it.
+   and page p sits on leaf floor(p / 2): even pages are fronts,
+   odd pages are backs. So every spread shows two objects, side
+   by side, each with its photo above and its words below.
    ---------------------------------------------------------- */
 
 import { getBook, listObjects } from './store.js';
@@ -46,7 +44,7 @@ function indexPage(objects, from, side, b) {
     const slot = SLOTS[(j + (side === 'right' ? 2 : 0)) % SLOTS.length];
     const k = from + j + 1;
     return `
-      <button class="ix${slot.rev ? ' ix--rev' : ''}" type="button" data-to="${k + 1}"
+      <button class="ix${slot.rev ? ' ix--rev' : ''}" type="button" data-to="${spreadOf(k + 2)}"
               style="--x: ${slot.x}%; --y: ${9 + j * 17.5}%">
         <img class="ix__img" src="${o.url}" alt="">
         <span class="ix__line"></span>
@@ -65,41 +63,24 @@ function indexPage(objects, from, side, b) {
   return `<div class="pg pg--index">${ghost}${empty}${entries}${extra}</div>`;
 }
 
-/* An object's spread, laid out like the printed reference:
-     left   name as a running head, a close-up crop of the photo,
-            a big red number off the edge, the first part of the memory
-     right  the date as a running head, the whole object, out of focus,
-            and the rest of the memory
-   The memory is split at a sentence near its middle, so it reads
-   across the gutter like one column continued. */
-function splitMemory(text = '') {
-  text = text.trim();
-  if (text.length < 240) return [text, ''];
-  const mid = text.length / 2;
-  const breaks = [...text.matchAll(/[.!?]["”']?\s+/g)].map((m) => m.index + m[0].length);
-  const words = [...text.matchAll(/\s+/g)].map((m) => m.index + m[0].length);
-  const pool = breaks.filter((i) => Math.abs(i - mid) < text.length * 0.25);
-  const at = (pool.length ? pool : words).reduce((a, i) => (Math.abs(i - mid) < Math.abs(a - mid) ? i : a), Infinity);
-  return [text.slice(0, at).trim(), text.slice(at).trim()];
-}
-
-const objectLeft = (o, k) => `
-  <div class="pg pg--obj pg--obj-left">
+/* One object, one page: its name as a running head, the photo in the
+   top half (soft until you hold the pointer over it), then the number,
+   the date and what you wrote. */
+const objectPage = (o, k) => `
+  <div class="pg pg--obj" style="--focus-blur: ${o.focus ?? 5}px">
     <p class="pg__head">${esc(o.name)}</p>
-    <div class="pg__detail"><img src="${o.url}" alt=""></div>
-    <div class="pg__foot">
-      <span class="pg__num">${String(k).padStart(2, '0')}</span>
-      <p class="pg__memory">${esc(splitMemory(o.memory)[0])}</p>
-    </div>
-  </div>`;
-
-const objectRight = (o) => `
-  <div class="pg pg--obj pg--obj-right" style="--focus-blur: ${o.focus ?? 5}px">
-    <p class="pg__head">${longDate(o.date) || '&nbsp;'}</p>
     <div class="pg__photo"><img src="${o.url}" alt="Photo of ${esc(o.name)}"></div>
-    <div class="pg__foot"><p class="pg__memory">${esc(splitMemory(o.memory)[1])}</p></div>
+    <div class="pg__foot">
+      <p class="pg__meta"><span class="pg__num">${String(k).padStart(2, '0')}</span><span class="pg__date">${longDate(o.date)}</span></p>
+      <p class="pg__memory">${esc(o.memory)}</p>
+    </div>
     <button class="pg__toindex" type="button" data-to="1">Index</button>
   </div>`;
+
+// which spread (number of leaves turned) shows page p
+const spreadOf = (p) => Math.ceil(p / 2);
+
+const backCover = () => '<div class="pg pg--backcover"></div>';
 
 const endPage = (b) => `
   <div class="pg pg--end">
@@ -113,13 +94,19 @@ const endPage = (b) => `
 function build(b, objects) {
   const n = objects.length;
   objects.forEach((o) => { o.url = URL.createObjectURL(o.image); });
-  const after = (k) => (k < n ? objectLeft(objects[k], k + 1) : endPage(b));
 
-  const leaves = [
-    [zineHTML({ title: b.title, count: n }), indexPage(objects, 0, 'left', b)],
-    [indexPage(objects, INDEX_MAX / 2, 'right', b), after(0)],
+  const pages = [
+    zineHTML({ title: b.title, count: n }),
+    indexPage(objects, 0, 'left', b),
+    indexPage(objects, INDEX_MAX / 2, 'right', b),
+    ...objects.map((o, k) => objectPage(o, k + 1)),
+    endPage(b),
   ];
-  objects.forEach((o, k) => leaves.push([objectRight(o), after(k + 1)]));
+  // a leaf needs two sides: if the last page lands on a front, close with a back cover
+  if (pages.length % 2) pages.push(backCover());
+
+  const leaves = [];
+  for (let p = 0; p < pages.length; p += 2) leaves.push([pages[p], pages[p + 1]]);
 
   bookEl.innerHTML = leaves.map(([front, back], i) => `
     <div class="leaf" data-i="${i}">
@@ -136,11 +123,16 @@ function build(b, objects) {
   // unturned leaves: the first one on top; turned leaves: the last one on top
   const depth = (i) => (i < turned ? i + 1 : L - i);
 
+  // e.g. "001–002 / 006" for the objects on the open spread
   function label() {
     if (turned === 0) return 'Cover';
     if (turned === 1) return 'Index';
     if (turned === L) return 'The end';
-    return `${pad(turned - 1)} / ${pad(n)}`;
+    const shown = [2 * turned - 1, 2 * turned]
+      .map((p) => p - 2)                       // page number → object number
+      .filter((k) => k >= 1 && k <= n);
+    if (!shown.length) return 'The end';
+    return `${shown.map(pad).join('–')} / ${pad(n)}`;
   }
 
   function layout() {

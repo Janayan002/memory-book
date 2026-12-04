@@ -12,6 +12,7 @@
   --accent: #c43a2c;
 
   --mono: "Courier Prime", "Courier New", monospace;
+  --serif: "Instrument Serif", "Times New Roman", serif;   /* book titles: soft but easy to read */
   --label: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --gutter: clamp(16px, 3vw, 40px);
@@ -381,15 +382,17 @@ a { color: inherit; }
   color: var(--ink-soft);
 }
 
-/* Big soft script headings, matching the home title */
+/* Big soft headings: an italic serif, slightly out of focus */
 .script-heading {
   margin: 0;
-  font-family: "Mrs Saint Delafield", cursive;
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 400;
-  font-size: clamp(64px, 7vw, 104px);
-  line-height: .95;
-  color: #46433e;
-  filter: blur(.8px);
+  font-size: clamp(52px, 5vw, 76px);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: #3a3733;
+  filter: blur(.4px);
 }
 
 /* ---------- Zine (a finished book) ---------- */
@@ -417,14 +420,15 @@ a { color: inherit; }
 }
 
 .zine__title {
-  font-family: "Mrs Saint Delafield", cursive;
-  font-size: calc(var(--pw, 170px) * .3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(var(--pw, 170px) * .17);
   line-height: 1.05;
-  color: #3f3c38;
+  color: #3a3733;
   text-align: right;
   padding-left: 18%;           /* keep long titles clear of the stitches */
-  filter: blur(.5px);
-  transform: rotate(-6deg);
+  filter: blur(.3px);
+  transform: rotate(-3deg);
   overflow-wrap: anywhere;
 }
 
@@ -897,61 +901,13 @@ a { color: inherit; }
 }
 .pg__head::first-line { text-decoration: underline; text-underline-offset: 2px; }
 
-/* the memory sits low on the page in a small typewriter block */
-.pg__foot {
-  position: absolute;
-  left: 10%;
-  right: 9%;
-  bottom: 6%;
-}
-.pg__memory {
-  max-height: calc(var(--ph) * .3);
-  margin: 0;
-  overflow: auto;
-  font-size: 9.5px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  scrollbar-width: none;
-}
+/* --- one object per page: photo above, words below --- */
 
-/* --- object spread --- */
-
-/* left: a sharp close-up of the photo, like a detail plate */
-.pg__detail {
-  position: absolute;
-  top: 34%;
-  left: 50%;
-  width: 30%;
-  aspect-ratio: 5 / 4;
-  translate: -50% -50%;
-  overflow: hidden;
-  background: var(--ink);
-}
-.pg__detail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(2.6);
-  filter: grayscale(1) contrast(1.5);
-  opacity: .9;
-}
-
-/* the big red number, running off the left edge, just above the words */
-.pg__num {
-  display: block;
-  margin: 0 0 10px calc(var(--rw) * -.14);
-  font-size: calc(var(--rw) * .17);
-  line-height: 1;
-  letter-spacing: -.02em;
-  color: var(--accent);
-  opacity: .85;
-}
-
-/* right: the whole object, soft until you hold the pointer over it */
+/* the whole object, soft until you hold the pointer over it */
 .pg__photo {
   --blur: var(--focus-blur, 5px);
   position: absolute;
-  inset: 16% 8% 40%;
+  inset: 12% 9% 47%;
 }
 .pg__photo img {
   position: absolute;
@@ -967,6 +923,56 @@ a { color: inherit; }
   transition: filter .7s cubic-bezier(.2, .7, .2, 1);
 }
 .pg__photo:hover { --blur: 0px; }
+
+.pg__foot {
+  position: absolute;
+  top: 56%;
+  left: 10%;
+  right: 10%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* number in red, the date beside it */
+.pg__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.pg__num {
+  font-size: calc(var(--rw) * .11);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--accent);
+  opacity: .9;
+}
+.pg__date {
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* what you wrote, in a small typewriter block; long memories scroll */
+.pg__memory {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  font-size: 10px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+}
+
+/* the inside of the back cover, when the last page falls on a right-hand side */
+.pg--backcover {
+  background:
+    var(--paper-texture),
+    linear-gradient(260deg, #d9d5cc 0%, #e6e2da 6%, #e9e6df 60%, #e2ded6 100%);
+}
 
 .pg__toindex {
   position: absolute;
@@ -1036,9 +1042,10 @@ a { color: inherit; }
   right: -30%;
   bottom: 7%;
   margin: 0;
-  font-family: "Mrs Saint Delafield", cursive;
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 400;
-  font-size: calc(var(--rw) * .2);
+  font-size: calc(var(--rw) * .14);
   line-height: 1;
   color: rgba(70, 67, 62, .22);
   filter: blur(1px);
