@@ -350,8 +350,8 @@ a { color: inherit; }
 
 /* the button is a little soft too; hovering brings it into focus */
 .bind__actions .btn {
-  filter: blur(.6px);
-  box-shadow: 0 0 14px rgba(42, 40, 37, .35);
+  filter: blur(.3px);
+  box-shadow: 0 0 10px rgba(42, 40, 37, .3);
   transition: background .2s, color .2s, filter .5s cubic-bezier(.2, .7, .2, 1);
 }
 .bind__actions .btn:hover,
