@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A book — Objects</title>
+  <meta name="description" content="Open one of your memory books and turn through its pages: each object you kept, out of focus, beside what you wrote about it.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar--static">
+    <a class="topbar__mark" href="./">Objects <span>— a memory book</span></a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="books.html">My books</a>
+    </nav>
+  </header>
+
+  <main class="reader">
+    <a class="reader__back" href="books.html">← My books</a>
+
+    <!-- The book is built by js/book.js: a stack of leaves, each with a
+         front (a right-hand page) and a back (a left-hand page once turned). -->
+    <div class="reader__stage">
+      <div class="reader__book" id="reader-book" data-at="closed"></div>
+    </div>
+
+    <div class="reader__controls" id="reader-controls">
+      <button class="reader__btn" type="button" id="prev" aria-label="Previous page">‹</button>
+      <p class="reader__where" id="where" aria-live="polite">Cover</p>
+      <button class="reader__btn" type="button" id="next" aria-label="Next page">›</button>
+    </div>
+
+    <p class="shelf__empty" id="reader-missing" hidden>This book couldn't be found. It may have been made in another browser. <a href="books.html">Back to my books</a></p>
+  </main>
+
+  <script type="module" src="js/book.js"></script>
+</body>
+</html>

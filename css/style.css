@@ -731,6 +731,319 @@ a { color: inherit; }
 
 /* ---------- Small screens (kept simple: this site is designed for desktop) ---------- */
 
+/* ---------- Reading a book ---------- */
+
+.reader {
+  --ph: clamp(440px, calc(100vh - 200px), 820px);   /* page height */
+  --rw: calc(var(--ph) * 9 / 20);                    /* page width, same tall shape as the zines */
+  position: relative;
+  min-height: calc(100vh - 60px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 26px;
+  padding: 40px var(--gutter) 36px;
+  background-color: var(--grain);
+  background-image: var(--grain-texture);
+  overflow: hidden;
+}
+
+.reader__back {
+  position: absolute;
+  top: 18px;
+  left: var(--gutter);
+  padding: 4px 8px;
+  background: var(--paper);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.reader__back:hover { color: var(--accent); }
+
+.reader__stage { perspective: 2600px; }
+
+.reader__book {
+  position: relative;
+  width: calc(var(--rw) * 2);
+  height: var(--ph);
+  transform: translateX(var(--shift, 0));
+  transition: transform .9s cubic-bezier(.3, .7, .2, 1);
+}
+/* closed: just the cover, centred; at the end: just the last left page */
+.reader__book[data-at="closed"] { --shift: calc(var(--rw) * -.5); }
+.reader__book[data-at="end"]    { --shift: calc(var(--rw) * .5); }
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--rw);
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(.3, .7, .2, 1);
+  cursor: pointer;
+}
+.leaf.is-turned { transform: rotateY(-180deg); }
+
+.leaf__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper-texture), #ecebe4;
+  box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .7);
+}
+.leaf__back { transform: rotateY(180deg); }
+
+/* the curve of the paper into the gutter */
+.leaf__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(40, 38, 35, .1), rgba(40, 38, 35, 0) 5%);
+}
+.leaf__back::after { background: linear-gradient(270deg, rgba(40, 38, 35, .1), rgba(40, 38, 35, 0) 5%); }
+
+/* the cover is the shelf zine, full size */
+.leaf__face--cover { overflow: visible; background: none; box-shadow: none; }
+.leaf__face--cover::after { display: none; }
+.leaf__face--cover .zine { --pw: var(--rw); }
+.leaf__face--cover .zine__cover { padding: 8% 9%; }
+.leaf__face--cover .zine__count { right: 7%; bottom: 3%; font-size: 9px; }
+
+/* --- shared page parts --- */
+
+.pg { position: absolute; inset: 0; }
+
+.pg__kicker {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* running head: small, underlined, centred at the top */
+.pg__head {
+  position: absolute;
+  top: 6%;
+  left: 10%;
+  right: 10%;
+  margin: 0;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pg__head::first-line { text-decoration: underline; text-underline-offset: 2px; }
+
+/* the memory sits low on the page in a small typewriter block */
+.pg__foot {
+  position: absolute;
+  left: 10%;
+  right: 9%;
+  bottom: 6%;
+}
+.pg__memory {
+  max-height: calc(var(--ph) * .3);
+  margin: 0;
+  overflow: auto;
+  font-size: 9.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+}
+
+/* --- object spread --- */
+
+/* left: a sharp close-up of the photo, like a detail plate */
+.pg__detail {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: 30%;
+  aspect-ratio: 5 / 4;
+  translate: -50% -50%;
+  overflow: hidden;
+  background: var(--ink);
+}
+.pg__detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.6);
+  filter: grayscale(1) contrast(1.5);
+  opacity: .9;
+}
+
+/* the big red number, running off the left edge, just above the words */
+.pg__num {
+  display: block;
+  margin: 0 0 10px calc(var(--rw) * -.14);
+  font-size: calc(var(--rw) * .17);
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--accent);
+  opacity: .85;
+}
+
+/* right: the whole object, soft until you hold the pointer over it */
+.pg__photo {
+  --blur: var(--focus-blur, 5px);
+  position: absolute;
+  inset: 16% 8% 40%;
+}
+.pg__photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: 100%;
+  max-height: 100%;
+  -webkit-mask-image: radial-gradient(farthest-side, #000 50%, transparent 100%);
+          mask-image: radial-gradient(farthest-side, #000 50%, transparent 100%);
+  filter: grayscale(1) brightness(1.15) contrast(1.4) blur(var(--blur));
+  mix-blend-mode: multiply;
+  transition: filter .7s cubic-bezier(.2, .7, .2, 1);
+}
+.pg__photo:hover { --blur: 0px; }
+
+.pg__toindex {
+  position: absolute;
+  right: 9%;
+  bottom: 2.2%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 8px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.pg__toindex:hover { color: var(--accent); }
+
+/* --- index spread --- */
+
+.ix {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-align: left;
+  cursor: pointer;
+}
+.ix--rev { flex-direction: row-reverse; }
+
+.ix__img {
+  width: calc(var(--rw) * .3);
+  height: calc(var(--rw) * .3);
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(farthest-side, #000 55%, transparent 100%);
+          mask-image: radial-gradient(farthest-side, #000 55%, transparent 100%);
+  filter: grayscale(1) brightness(1.15) contrast(1.4) blur(1.2px);
+  mix-blend-mode: multiply;
+  transition: filter .5s;
+}
+.ix:hover .ix__img,
+.ix:focus-visible .ix__img { filter: grayscale(1) brightness(1.15) contrast(1.4); }
+
+.ix__line { width: calc(var(--rw) * .1); height: 1px; background: currentColor; opacity: .7; }
+
+.ix__text { display: grid; gap: 3px; }
+.ix__num { font-size: calc(var(--rw) * .055); line-height: 1; }
+.ix__name {
+  max-width: 11ch;
+  font-size: 7.5px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ix:hover .ix__name { text-decoration: underline; }
+
+/* the book's title, faint behind the contents, like a watermark */
+.pg__ghost {
+  position: absolute;
+  left: 8%;
+  right: -30%;
+  bottom: 7%;
+  margin: 0;
+  font-family: "Mrs Saint Delafield", cursive;
+  font-weight: 400;
+  font-size: calc(var(--rw) * .2);
+  line-height: 1;
+  color: rgba(70, 67, 62, .22);
+  filter: blur(1px);
+  pointer-events: none;
+}
+.pg__ghost-meta,
+.pg__more {
+  position: absolute;
+  right: 9%;
+  bottom: 4%;
+  margin: 0;
+  font-size: 8px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.pg__more { bottom: 7%; color: var(--accent); }
+.pg__empty { position: absolute; top: 40%; width: 100%; text-align: center; }
+
+/* --- the last page --- */
+
+.pg--end {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.pg__link { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.pg__link:hover { color: var(--accent); }
+
+/* --- turning controls --- */
+
+.reader__controls { display: flex; align-items: center; gap: 22px; color: var(--card); }
+.reader__controls[hidden] { display: none; }
+.reader__btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(246, 245, 241, .65);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+.reader__btn:hover:not(:disabled) { background: rgba(246, 245, 241, .16); }
+.reader__btn:disabled { opacity: .3; cursor: default; }
+.reader__where {
+  min-width: 14ch;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* a book on the shelf is a link into the reader */
+.shelf__open { display: block; color: inherit; text-decoration: none; }
+
 @media (max-width: 560px) {
   .topbar__mark span { display: none; }
   .hero__lede { font-size: 15px; }

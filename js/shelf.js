@@ -25,7 +25,7 @@ try {
 
   const bookItems = books.map((b, i) => `
     <li class="shelf__item${b.id === justAdded ? ' is-new' : ''}" style="--tilt: ${tilts[i % tilts.length]}deg">
-      ${zineHTML({ title: b.title, count: counts[i] })}
+      <a class="shelf__open" href="book.html?id=${encodeURIComponent(b.id)}" aria-label="Open ${esc(b.title)}">${zineHTML({ title: b.title, count: counts[i] })}</a>
       <div class="shelf__info">
         <p class="shelf__name">${esc(b.title)}</p>
         <p class="shelf__sub">${pad(counts[i])} ${counts[i] === 1 ? 'object' : 'objects'} · since ${month(b.createdAt)}</p>
