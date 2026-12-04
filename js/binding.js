@@ -5,14 +5,15 @@
    `position: sticky`, so it stays on screen while you scroll
    through it. We turn "how far through the section" into a
    number p from 0 to 1, and every part of the animation is a
-   slice of that number:
+   slice of that number. p is negative while the section is
+   still sliding up into view, so the pages can start early:
 
-     0.00 – 0.20  pages arrive, one by one, in a loose row
-     0.22 – 0.62  they slide together into a stack
-     0.60 – 0.70  a red thread stitches the spine
-     0.62 – 0.86  the cover appears, open, and swings shut
-     0.86 – 0.97  the finished book tilts toward you
-     0.90 – 0.98  "Open the book" appears
+    -0.20 – 0.19  pages drift in slowly, one by one, in a loose row
+     0.24 – 0.64  they slide together into a stack
+     0.62 – 0.72  white thread stitches the spine
+     0.64 – 0.87  the cover appears, open, and swings shut
+     0.87 – 0.97  the finished book tilts toward you
+     0.91 – 0.98  "Create my book" appears
 
    Scroll back up and it all plays in reverse, for free,
    because everything is computed from p.
@@ -32,10 +33,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
 
 const N = objects.length;
-const STACK = 1.3; // px each sheet sits above the one below, so the stack has thickness
+const STACK = 0.5; // px each sheet sits above the one below: a thin zine, not a brick
 
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-document.getElementById('end-count').textContent = WORDS[N] ?? N;
 document.getElementById('cover-count').textContent = String(N).padStart(3, '0');
 
 /* --- build one identical sheet per object, no words --- */
@@ -69,6 +68,34 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 let pw = 0;
 function measure() {
   pw = pages[0].offsetWidth;
+  drawStitches(pages[0].offsetHeight);
+}
+
+/* --- stitches: short lengths of thread through punched holes ---
+   Drawn in real pixels (viewBox = page size) so the holes stay round.
+   Each stitch has a hole at both ends, a cord with a slightly darker
+   edge, and faint twist marks. Small fixed irregularities keep them
+   from looking machine-made. */
+function drawStitches(h) {
+  const W = 14;
+  const len = h * 0.05;                     // short stitches
+  const lean = [0.3, -0.2, 0.45, -0.15, 0.25];
+  const bow = [0.5, -0.4, 0.3, -0.55, 0.35];
+  const nudge = [0, 2, -1.5, 1, -2];        // not perfectly evenly spaced
+
+  stitch.setAttribute('viewBox', `0 0 ${W} ${h}`);
+  stitch.innerHTML = lean.map((l, k) => {
+    const cy = h * (0.14 + k * 0.18) + nudge[k];
+    const x1 = 6 + l, x2 = 6 - l;
+    const y1 = cy - len / 2, y2 = cy + len / 2;
+    const d = `M${x1} ${y1} Q${6 + bow[k]} ${cy} ${x2} ${y2}`;
+    return `
+      <circle class="stitch__hole" cx="${x1}" cy="${y1}" r="1.15"/>
+      <circle class="stitch__hole" cx="${x2}" cy="${y2}" r="1.15"/>
+      <path class="stitch__edge" d="${d}"/>
+      <path class="stitch__cord" d="${d}"/>
+      <path class="stitch__twist" d="${d}"/>`;
+  }).join('');
 }
 
 function render(p) {
@@ -77,20 +104,22 @@ function render(p) {
   const rowWidth = N * pw + (N - 1) * gap;
   const step = (pw + gap) * Math.min(1, (innerWidth * 0.9) / rowWidth);
 
-  const thread = span(p, 0.60, 0.70);
-  const coverIn = ease(span(p, 0.62, 0.68));
-  const close = ease(span(p, 0.68, 0.86));
-  const settle = ease(span(p, 0.86, 0.97));
-  const outro = ease(span(p, 0.90, 0.98));
+  const thread = span(p, 0.62, 0.72);
+  const coverIn = ease(span(p, 0.64, 0.70));
+  const close = ease(span(p, 0.70, 0.87));
+  const settle = ease(span(p, 0.87, 0.97));
+  const outro = ease(span(p, 0.91, 0.98));
 
   // Pages: arrive → row → stack
   pages.forEach((el, i) => {
-    const appear = ease(span(p, 0.02 + i * 0.025, 0.12 + i * 0.025));
-    const gather = ease(span(p, 0.22 + i * 0.04, 0.42 + i * 0.04)); // bottom sheet first
+    // each sheet takes a long, gentle fade, and they overlap like a slow shuffle
+    const start = -0.20 + i * 0.045;
+    const appear = ease(span(p, start, start + 0.16));
+    const gather = ease(span(p, 0.24 + i * 0.04, 0.44 + i * 0.04)); // bottom sheet first
 
     const rowX = (i - (N - 1) / 2) * step;
     const x = lerp(rowX, i * STACK, gather);
-    const y = lerp(drift[i % drift.length] + (1 - appear) * 60, -i * STACK, gather);
+    const y = lerp(drift[i % drift.length] + (1 - appear) * 90, -i * STACK, gather);
     const r = lerp(tilt[i % tilt.length], 0, gather);
     const lift = -Math.sin(gather * Math.PI) * 28;  // sheets arc up a little while moving
 
@@ -99,8 +128,8 @@ function render(p) {
   });
 
   // Cover: hinged on the stack's left edge, lying open (-180°) then closing (0°)
-  const topX = (N - 1) * STACK + 1;
-  const topY = -(N - 1) * STACK - 1;
+  const topX = (N - 1) * STACK + 0.5;
+  const topY = -(N - 1) * STACK - 0.5;
   // (fade the faces, not the cover itself: opacity on a 3D element flattens it,
   //  and the inside of the cover would show the front, mirrored)
   cover.style.setProperty('--cover-o', coverIn);
@@ -126,7 +155,8 @@ function render(p) {
 
 function progress() {
   const r = section.getBoundingClientRect();
-  return clamp(-r.top / (r.height - innerHeight));
+  // negative while the section is still entering from below the screen
+  return clamp(-r.top / (r.height - innerHeight), -0.3, 1);
 }
 
 let queued = false;

@@ -16,9 +16,7 @@
   <header class="topbar reveal" style="--delay: 1.2s">
     <a class="topbar__mark" href="./">Objects <span>— a memory book</span></a>
     <nav class="topbar__nav" aria-label="Main">
-      <a href="#bind">Index</a>
-      <a href="#bind">Book</a>
-      <a href="#bind" class="topbar__add">+ Add an object</a>
+      <a href="#">My books</a>
     </nav>
   </header>
 
@@ -31,9 +29,9 @@
       <canvas class="hero__title" id="title-canvas" aria-hidden="true"></canvas>
 
       <p class="hero__lede">
-        <span class="reveal" style="--delay: 1.8s">Photograph a thing you've kept.</span>
-        <span class="reveal" style="--delay: 2.4s">Write down why.</span>
-        <span class="reveal" style="--delay: 3.0s">It goes into the book slightly out of focus, the way memories are.</span>
+        <span class="reveal" style="--delay: 1.8s">Take a photo of objects around you,</span>
+        <span class="reveal" style="--delay: 2.4s">write about it,</span>
+        <span class="reveal" style="--delay: 3.0s">bind the memories into a book for yourself.</span>
       </p>
 
       <a class="scroll-cue reveal" style="--delay: 3.8s" href="#bind">Scroll</a>
@@ -47,22 +45,20 @@
         <div class="bind__book" id="book">
           <div class="cover" id="cover" aria-hidden="true">
             <div class="cover__face cover__front">
-              <span class="cover__vol">Vol. 01</span>
               <span class="cover__title">Objects</span>
               <span class="cover__count"><span id="cover-count">006</span> objects</span>
             </div>
             <div class="cover__face cover__back"></div>
           </div>
-          <svg class="stitch" id="stitch" viewBox="0 0 20 400" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M10 70 V130 M10 170 V230 M10 270 V330" pathLength="1"/>
-          </svg>
+          <!-- stitches are drawn by js/binding.js to match the page size -->
+          <svg class="stitch" id="stitch" aria-hidden="true"></svg>
         </div>
 
         <div class="bind__end" id="bind-end">
-          <p><span id="end-count">Six</span> objects, bound.</p>
+          <!-- The book above is a demo; this is where a visitor starts their own -->
+          <p>Your objects, bound.</p>
           <div class="bind__actions">
-            <a class="btn btn--ink" href="#bind">Open the book</a>
-            <a class="btn" href="#bind">Add an object</a>
+            <a class="btn btn--ink" href="#">Create my book</a>
           </div>
         </div>
       </div>

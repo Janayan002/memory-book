@@ -69,7 +69,6 @@ a { color: inherit; }
   transition: border-color .2s;
 }
 .topbar__nav a:hover { border-color: currentColor; }
-.topbar__add { color: var(--accent); }
 
 /* ---------- Intro ---------- */
 
@@ -167,7 +166,7 @@ a { color: inherit; }
 .bind {
   --pw: clamp(120px, 11.5vw, 190px);   /* page width; height follows */
   position: relative;
-  height: 440vh;                       /* scroll distance for the whole animation */
+  height: 480vh;                       /* scroll distance for the whole animation */
   background-color: var(--grain);
   /* salt-and-pepper grain, like a photocopier bed */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
@@ -259,7 +258,7 @@ a { color: inherit; }
 .cover__front {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;   /* just the title, floating on a plain cover */
   padding: 14px 12px;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
@@ -271,25 +270,31 @@ a { color: inherit; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"), #efece6;
 }
 
-.cover__vol,
+/* small catalogue note in the corner */
 .cover__count {
-  font-size: 9px;
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  font-size: 7px;
   letter-spacing: .14em;
   text-transform: uppercase;
+  color: var(--ink);
 }
-.cover__count { color: var(--accent); align-self: flex-end; }
 
 .cover__title {
   font-family: "Mrs Saint Delafield", cursive;
-  font-size: calc(var(--pw) * .42);
+  font-size: calc(var(--pw) * .34);
   line-height: 1;
   color: #5a5752;
-  text-align: center;
+  /* sits toward the open edge, well clear of the stitches on the spine */
+  text-align: right;
+  padding-right: 2%;
   filter: blur(1.4px);
   transform: rotate(-6deg);
 }
 
-/* Red thread through the spine, drawn on as you scroll */
+/* Thread stitched through the spine (drawn by js/binding.js).
+   Revealed top to bottom as you scroll, like it's being sewn. */
 .stitch {
   position: absolute;
   left: calc(var(--pw) / -2 + 3px);
@@ -298,16 +303,21 @@ a { color: inherit; }
   height: calc(var(--pw) * 20 / 9);
   overflow: visible;
   pointer-events: none;
+  clip-path: inset(-2px -2px calc(var(--draw, 1) * 100%) -2px);
+  filter: drop-shadow(0 .5px .4px rgba(40, 38, 35, .35));
 }
-.stitch path {
+
+.stitch__hole  { fill: rgba(70, 64, 56, .55); }   /* punched through the paper */
+
+.stitch__edge,
+.stitch__cord,
+.stitch__twist {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: var(--draw, 1);
 }
+.stitch__edge  { stroke: rgba(125, 117, 104, .5); stroke-width: 2.6; }  /* the cord's shaded side */
+.stitch__cord  { stroke: #f6f3ec; stroke-width: 1.8; }                   /* cotton thread */
+.stitch__twist { stroke: rgba(150, 140, 124, .45); stroke-width: 1.8; stroke-dasharray: .6 1.5; } /* twist marks */
 
 /* ---------- End of the story ---------- */
 
@@ -347,7 +357,6 @@ a { color: inherit; }
 
 @media (max-width: 560px) {
   .topbar__mark span { display: none; }
-  .topbar__nav a:not(.topbar__add) { display: none; }
   .hero__lede { font-size: 15px; }
 }
 
