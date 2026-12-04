@@ -18,6 +18,13 @@
 
   /* textures: coarse photocopier grain for the table, fine tooth for paper */
   --grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  /* soft, slightly wavy pencil lines for the form */
+  --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'%3E %3Cdefs%3E%3ClinearGradient id='p'%3E%3Cstop offset='0' stop-color='%232a2825' stop-opacity='.35'/%3E%3Cstop offset='.2' stop-color='%232a2825' stop-opacity='.6'/%3E%3Cstop offset='.45' stop-color='%232a2825' stop-opacity='.42'/%3E%3Cstop offset='.75' stop-color='%232a2825' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%232a2825' stop-opacity='.3'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3C/defs%3E %3Cpath d='M0 4.3 C150 3.5 300 4.9 450 3.9 S590 4.5 600 4.1' fill='none' stroke='url(%23p)' stroke-width='1.2' filter='url(%23b)'/%3E%3C/svg%3E");
+  --pencil-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'%3E %3Cdefs%3E%3ClinearGradient id='p'%3E%3Cstop offset='0' stop-color='%23c43a2c' stop-opacity='.35'/%3E%3Cstop offset='.2' stop-color='%23c43a2c' stop-opacity='.6'/%3E%3Cstop offset='.45' stop-color='%23c43a2c' stop-opacity='.42'/%3E%3Cstop offset='.75' stop-color='%23c43a2c' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%23c43a2c' stop-opacity='.3'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3C/defs%3E %3Cpath d='M0 4.3 C150 3.5 300 4.9 450 3.9 S590 4.5 600 4.1' fill='none' stroke='url(%23p)' stroke-width='1.2' filter='url(%23b)'/%3E%3C/svg%3E");
+  --pencil-rules: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E %3Cdefs%3E%3ClinearGradient id='p'%3E%3Cstop offset='0' stop-color='%232a2825' stop-opacity='.18'/%3E%3Cstop offset='.3' stop-color='%232a2825' stop-opacity='.32'/%3E%3Cstop offset='.6' stop-color='%232a2825' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%232a2825' stop-opacity='.3'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-5%25' y='-10%25' width='110%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='.65'/%3E%3C/filter%3E%3C/defs%3E %3Cg fill='none' stroke='url(%23p)' stroke-width='1.1' filter='url(%23b)'%3E %3Cpath d='M0 28.6 C140 28 280 29.3 420 28.5 S580 29 600 28.7'/%3E %3Cpath d='M0 58.9 C120 59.4 260 58.2 400 58.8 S560 59.3 600 58.6'/%3E %3Cpath d='M0 88.3 C160 87.8 300 88.9 460 88.2 S580 88.6 600 88.4'/%3E%3C/g%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232a2825' stroke-width='1.2'/%3E%3C/svg%3E");
+  --paper-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.00714 .01' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
@@ -151,6 +158,7 @@ a { color: inherit; }
 
 .btn {
   display: inline-block;
+  font-family: inherit;   /* <button> doesn't inherit the page font on its own */
   padding: 10px 16px;
   border: 1px solid var(--ink);
   background: var(--paper);
@@ -550,6 +558,20 @@ a { color: inherit; }
 
 /* ---------- Add an object ---------- */
 
+/* the whole page is a sheet of paper: fine tooth, uneven tone, darker edges */
+.paper-page {
+  background-color: #efece5;
+  background-image:
+    var(--paper-tooth),
+    var(--paper-mottle),
+    radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, .45), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(120, 108, 90, .16) 100%);
+  /* the uneven tone is one tile stretched over the window, so it never shows a seam */
+  background-size: auto, cover, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
 .add {
   padding: 16px var(--gutter) 96px;
 }
@@ -614,7 +636,6 @@ a { color: inherit; }
   display: grid;
   place-content: center;
   gap: 10px;
-  border: 1px dashed var(--ink-faint);
   font-size: 11px;
   letter-spacing: .14em;
   line-height: 1.9;
@@ -622,7 +643,15 @@ a { color: inherit; }
   text-align: center;
   color: var(--ink-soft);
 }
-.sheet__hint b { font-weight: 400; color: var(--ink); border-bottom: 1px solid; justify-self: center; }
+/* the dashed outline is drawn softly, like it was traced in pencil */
+.sheet__hint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(111, 107, 101, .6);
+  filter: blur(.5px);
+}
+.sheet__hint b { font-weight: 400; color: var(--ink); padding-bottom: 4px; background: var(--pencil) bottom / 100% 6px no-repeat; justify-self: center; }
 .sheet:not(.is-empty) .sheet__hint { display: none; }
 
 .sheet.is-dragging { box-shadow: 0 0 0 2px var(--accent), 0 22px 40px -22px rgba(0,0,0,.55); }
@@ -655,7 +684,19 @@ a { color: inherit; }
 .focus input { width: 160px; accent-color: var(--ink); }
 
 .add__right { padding-top: 12px; }
-.add__right .script-heading { margin-bottom: 28px; }
+
+/* typed, like the rest of the form, and a little out of focus */
+.add__title {
+  margin: 0 0 34px;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: clamp(34px, 3.2vw, 46px);
+  line-height: 1.1;
+  letter-spacing: .01em;
+  color: #3a3733;
+  filter: blur(.6px);
+  text-shadow: 0 0 1px rgba(42, 40, 37, .35);
+}
 
 .field { display: grid; gap: 6px; margin-bottom: 26px; }
 .field[hidden] { display: none; }
@@ -671,33 +712,39 @@ a { color: inherit; }
 .field select,
 .field textarea {
   width: 100%;
-  padding: 6px 0;
+  padding: 6px 0 9px;
   border: 0;
-  border-bottom: 1px solid var(--ink);
   border-radius: 0;
-  background: transparent;
+  /* a soft pencil line instead of a hard border */
+  background: var(--pencil) left bottom / 100% 8px no-repeat;
   color: var(--ink);
   font: inherit;
   font-size: 16px;
 }
-.field select { cursor: pointer; }
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 24px;
+  background: var(--chevron) right 4px center / 12px 8px no-repeat, var(--pencil) left bottom / 100% 8px no-repeat;
+  cursor: pointer;
+}
 .field input::placeholder,
 .field textarea::placeholder { color: var(--ink-faint); }
 .field input:focus,
-.field select:focus,
-.field textarea:focus { outline: none; border-color: var(--accent); }
+.field textarea:focus { outline: none; background-image: var(--pencil-red); }
+.field select:focus { outline: none; background-image: var(--chevron), var(--pencil-red); }
 
 /* the memory is written on ruled lines, like a notebook */
 .field textarea {
   --line: 30px;
   min-height: calc(var(--line) * 8);
   padding: 0;
-  border-bottom: 0;
   line-height: var(--line);
   resize: vertical;
-  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--ink-faint) calc(var(--line) - 1px) var(--line));
+  background: var(--pencil-rules) left top / 100% calc(var(--line) * 3) repeat-y;
   background-attachment: local;
 }
+.field textarea:focus { background-image: var(--pencil-rules); }
 
 .field--short input { max-width: 220px; }
 
