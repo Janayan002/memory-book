@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My books — Objects</title>
+  <meta name="description" content="Your shelf of memory books. Pick a book to add another object to it, or start a new one.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar--static">
+    <a class="topbar__mark" href="./">Objects <span>— a memory book</span></a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="books.html" aria-current="page">My books</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="shelf__head">
+      <div>
+        <h1 class="script-heading">My books</h1>
+        <p class="shelf__meta" id="shelf-meta">&nbsp;</p>
+      </div>
+      <a class="btn btn--ink" href="add.html?new=1">+ New book</a>
+    </div>
+
+    <section class="shelf__table" aria-label="Your books">
+      <p class="shelf__empty" id="shelf-empty" hidden>Nothing bound yet. Start a book with the first object you'd like to remember.</p>
+      <ul class="shelf__books" id="books"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Objects is kept in this browser only. Nothing is uploaded.</p>
+  </footer>
+
+  <script type="module" src="js/shelf.js"></script>
+</body>
+</html>

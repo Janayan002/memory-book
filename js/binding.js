@@ -20,6 +20,7 @@
    ---------------------------------------------------------- */
 
 import { objects } from './objects.js';
+import { drawStitches, pad } from './zine.js';
 
 const section = document.getElementById('bind');
 const book = document.getElementById('book');
@@ -35,7 +36,7 @@ scrollTo(0, 0);
 const N = objects.length;
 const STACK = 0.5; // px each sheet sits above the one below: a thin zine, not a brick
 
-document.getElementById('cover-count').textContent = String(N).padStart(3, '0');
+document.getElementById('cover-count').textContent = pad(N);
 
 /* --- build one identical sheet per object, no words --- */
 
@@ -68,34 +69,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 let pw = 0;
 function measure() {
   pw = pages[0].offsetWidth;
-  drawStitches(pages[0].offsetHeight);
-}
-
-/* --- stitches: short lengths of thread through punched holes ---
-   Drawn in real pixels (viewBox = page size) so the holes stay round.
-   Each stitch has a hole at both ends, a cord with a slightly darker
-   edge, and faint twist marks. Small fixed irregularities keep them
-   from looking machine-made. */
-function drawStitches(h) {
-  const W = 14;
-  const len = h * 0.05;                     // short stitches
-  const lean = [0.3, -0.2, 0.45, -0.15, 0.25];
-  const bow = [0.5, -0.4, 0.3, -0.55, 0.35];
-  const nudge = [0, 2, -1.5, 1, -2];        // not perfectly evenly spaced
-
-  stitch.setAttribute('viewBox', `0 0 ${W} ${h}`);
-  stitch.innerHTML = lean.map((l, k) => {
-    const cy = h * (0.14 + k * 0.18) + nudge[k];
-    const x1 = 6 + l, x2 = 6 - l;
-    const y1 = cy - len / 2, y2 = cy + len / 2;
-    const d = `M${x1} ${y1} Q${6 + bow[k]} ${cy} ${x2} ${y2}`;
-    return `
-      <circle class="stitch__hole" cx="${x1}" cy="${y1}" r="1.15"/>
-      <circle class="stitch__hole" cx="${x2}" cy="${y2}" r="1.15"/>
-      <path class="stitch__edge" d="${d}"/>
-      <path class="stitch__cord" d="${d}"/>
-      <path class="stitch__twist" d="${d}"/>`;
-  }).join('');
+  drawStitches(stitch, pages[0].offsetHeight);
 }
 
 function render(p) {

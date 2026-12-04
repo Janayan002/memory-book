@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add an object — Objects</title>
+  <meta name="description" content="Photograph an object you keep, write down why it matters, and bind it into one of your memory books.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar--static">
+    <a class="topbar__mark" href="./">Objects <span>— a memory book</span></a>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="books.html">My books</a>
+    </nav>
+  </header>
+
+  <main class="add">
+    <form class="add__form" id="add-form" novalidate>
+
+      <!-- Left: the page this object will become -->
+      <div class="add__left">
+        <label class="sheet is-empty" id="sheet">
+          <input type="file" id="photo" accept="image/*" class="visually-hidden">
+          <img id="preview" alt="" hidden>
+          <span class="sheet__hint" id="sheet-hint">
+            <span>Drop a photo<br>of the object here</span>
+            <b>or choose one</b>
+          </span>
+          <span class="sheet__replace">Click to change photo</span>
+        </label>
+
+        <label class="focus" for="focus">
+          Focus
+          <input type="range" id="focus" min="0" max="12" step="0.5" value="5" aria-describedby="focus-hint">
+        </label>
+        <p class="visually-hidden" id="focus-hint">How blurred the object looks on its page. Hover the page to see the photo clearly.</p>
+      </div>
+
+      <!-- Right: what it is and why it matters -->
+      <div class="add__right">
+        <p class="eyebrow" id="eyebrow">New page</p>
+        <h1 class="script-heading" id="heading">Add an object</h1>
+
+        <div class="field">
+          <label for="book">Book</label>
+          <select id="book"></select>
+        </div>
+
+        <div class="field" id="new-book-field" hidden>
+          <label for="book-title">Name your book</label>
+          <input id="book-title" maxlength="60" placeholder="Things from my grandmother's house" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="name">What is it?</label>
+          <input id="name" maxlength="60" placeholder="A kitchen chair" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="memory">Why do you keep it?</label>
+          <textarea id="memory" placeholder="Write down the memory…"></textarea>
+        </div>
+
+        <div class="field field--short">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+
+        <p class="add__error" id="error" role="alert"></p>
+
+        <div class="add__actions">
+          <button class="btn btn--ink" type="submit" id="save">Bind this page</button>
+          <a class="add__cancel" href="books.html">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>Objects is kept in this browser only. Nothing is uploaded.</p>
+  </footer>
+
+  <script type="module" src="js/add.js"></script>
+</body>
+</html>

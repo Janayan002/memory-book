@@ -15,6 +15,10 @@
   --label: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --gutter: clamp(16px, 3vw, 40px);
+
+  /* textures: coarse photocopier grain for the table, fine tooth for paper */
+  --grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 
 *,
@@ -285,11 +289,11 @@ a { color: inherit; }
   font-family: "Mrs Saint Delafield", cursive;
   font-size: calc(var(--pw) * .34);
   line-height: 1;
-  color: #5a5752;
+  color: #3f3c38;
   /* sits toward the open edge, well clear of the stitches on the spine */
   text-align: right;
   padding-right: 2%;
-  filter: blur(1.4px);
+  filter: blur(.5px);   /* just soft, still clearly readable */
   transform: rotate(-6deg);
 }
 
@@ -341,6 +345,367 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .bind__actions { display: flex; gap: 10px; }
+
+/* ==========================================================
+   Inner pages (My books, Add an object)
+   ========================================================== */
+
+.topbar--static { position: relative; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Big soft script headings, matching the home title */
+.script-heading {
+  margin: 0;
+  font-family: "Mrs Saint Delafield", cursive;
+  font-weight: 400;
+  font-size: clamp(64px, 7vw, 104px);
+  line-height: .95;
+  color: #46433e;
+  filter: blur(.8px);
+}
+
+/* ---------- Zine (a finished book) ---------- */
+
+.zine {
+  position: relative;
+  width: var(--pw, 170px);
+  aspect-ratio: 9 / 20;
+}
+
+.zine__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 12px;
+  background:
+    var(--paper-texture),
+    linear-gradient(100deg, #d9d5cc 0%, #e6e2da 6%, #e9e6df 60%, #e2ded6 100%);
+  /* a few hairline sheets peeking out underneath, then the shadow */
+  box-shadow:
+    -.5px .5px 0 #dedad2, -1px 1px 0 #d3cfc6, -1.5px 1.5px 0 #dedad2, -2px 2px 0 #cfcbc2,
+    0 1px 1px rgba(0,0,0,.12), 0 18px 34px -18px rgba(0,0,0,.65);
+}
+
+.zine__title {
+  font-family: "Mrs Saint Delafield", cursive;
+  font-size: calc(var(--pw, 170px) * .3);
+  line-height: 1.05;
+  color: #3f3c38;
+  text-align: right;
+  padding-left: 18%;           /* keep long titles clear of the stitches */
+  filter: blur(.5px);
+  transform: rotate(-6deg);
+  overflow-wrap: anywhere;
+}
+
+.zine__count {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  font-size: 7px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.zine__stitch {
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 .5px .4px rgba(40, 38, 35, .35));
+}
+
+/* ---------- My books (shelf) ---------- */
+
+.shelf__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px var(--gutter) 32px;
+}
+
+.shelf__meta {
+  margin: 10px 0 0;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.shelf__table {
+  min-height: 72vh;
+  padding: clamp(48px, 7vw, 96px) var(--gutter) 120px;
+  background-color: var(--grain);
+  background-image: var(--grain-texture);
+}
+
+.shelf__books {
+  --pw: 168px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1240px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 72px 64px;
+}
+
+.shelf__item {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.shelf__item .zine {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.shelf__item:hover .zine,
+.shelf__item:focus-within .zine { transform: translateY(-8px) rotate(0deg); }
+
+/* a book you just added to settles onto the table */
+.shelf__item.is-new .zine { animation: settle-in 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes settle-in {
+  from { opacity: 0; transform: translateY(-40px) rotate(-8deg); filter: blur(6px); }
+  to   { opacity: 1; transform: rotate(var(--tilt, 0deg)); filter: blur(0); }
+}
+
+.shelf__info {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 14px 12px;
+  background: var(--paper);
+  text-align: center;
+  min-width: 190px;
+}
+.shelf__name { margin: 0; font-size: 13px; }
+.shelf__sub {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.shelf__add {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.shelf__add:hover { color: var(--accent); }
+
+/* the "start a new book" slot: an empty outline where a book would go */
+.zine--blank {
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(246, 245, 241, .75);
+  color: var(--card);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.8;
+  transition: background .3s, color .3s;
+}
+.zine--blank:hover { background: rgba(246, 245, 241, .14); }
+
+.shelf__empty {
+  margin: 0 auto 40px;
+  max-width: 36ch;
+  padding: 8px 12px;
+  background: var(--paper);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ---------- Add an object ---------- */
+
+.add {
+  padding: 16px var(--gutter) 96px;
+}
+
+.add__form {
+  display: grid;
+  grid-template-columns: auto minmax(320px, 520px);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(40px, 7vw, 112px);
+}
+
+.add__left {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+/* The page itself is the drop zone: drop or click to place a photo */
+.sheet {
+  --blur: var(--focus-blur, 5px);
+  --halo: var(--focus-halo, 13px);
+  position: relative;
+  display: block;
+  height: min(74vh, 720px);
+  aspect-ratio: 9 / 20;
+  background:
+    var(--paper-texture),
+    radial-gradient(ellipse at 50% 35%, #fbfaf7 0%, var(--card) 60%, #ece9e3 100%);
+  box-shadow: 0 1px 1px rgba(0,0,0,.1), 0 22px 40px -22px rgba(0,0,0,.55);
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow .3s;
+}
+
+.sheet img {
+  /* sized to the photo's own shape, so the soft mask below fades its real edges */
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: 80%;
+  max-height: 56%;
+  /* a photo is an opaque rectangle: a halo would outline the box, so instead
+     the edges dissolve into the paper and multiply drops the light background */
+  -webkit-mask-image: radial-gradient(farthest-side, #000 50%, transparent 100%);
+          mask-image: radial-gradient(farthest-side, #000 50%, transparent 100%);
+  filter: grayscale(1) brightness(1.15) contrast(1.4) blur(var(--blur));
+  mix-blend-mode: multiply;
+  opacity: .85;
+  transition: filter .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* hold the pointer over the page to see the photo clearly */
+.sheet:hover { --blur: 0px; --halo: 0px; }
+
+.sheet__hint {
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  border: 1px dashed var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: .14em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.sheet__hint b { font-weight: 400; color: var(--ink); border-bottom: 1px solid; justify-self: center; }
+.sheet:not(.is-empty) .sheet__hint { display: none; }
+
+.sheet.is-dragging { box-shadow: 0 0 0 2px var(--accent), 0 22px 40px -22px rgba(0,0,0,.55); }
+.sheet:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.sheet__replace {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.sheet:not(.is-empty):hover .sheet__replace { opacity: 1; }
+
+.focus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.focus input { width: 160px; accent-color: var(--ink); }
+
+.add__right { padding-top: 12px; }
+.add__right .script-heading { margin-bottom: 28px; }
+
+.field { display: grid; gap: 6px; margin-bottom: 26px; }
+.field[hidden] { display: none; }
+
+.field label {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.field select { cursor: pointer; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink-faint); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: none; border-color: var(--accent); }
+
+/* the memory is written on ruled lines, like a notebook */
+.field textarea {
+  --line: 30px;
+  min-height: calc(var(--line) * 8);
+  padding: 0;
+  border-bottom: 0;
+  line-height: var(--line);
+  resize: vertical;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--ink-faint) calc(var(--line) - 1px) var(--line));
+  background-attachment: local;
+}
+
+.field--short input { max-width: 220px; }
+
+.add__error {
+  min-height: 1.5em;
+  margin: -6px 0 14px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.add__actions { display: flex; align-items: center; gap: 18px; }
+.add__actions .btn { padding: 12px 22px; }
+.add__actions .btn[disabled] { opacity: .5; cursor: progress; }
+.add__cancel {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
 
 /* ---------- Footer ---------- */
 
