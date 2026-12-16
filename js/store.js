@@ -9,7 +9,8 @@
 
      books    { id, title, createdAt, updatedAt }
      objects  { id, bookId, name, memory, date, image (Blob),
-                focus, createdAt }
+                focus, drawn (true if AI made the picture),
+                createdAt }
    ---------------------------------------------------------- */
 
 const DB_NAME = 'objects-memory-book';

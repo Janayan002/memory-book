@@ -8,6 +8,7 @@
 
 import { listBooks, createBook, addObject } from './store.js';
 import { esc } from './zine.js';
+import { canDraw, drawObject, changeDescription, DrawError } from './draw.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('add-form');
@@ -22,6 +23,7 @@ const saveBtn = $('save');
 const NEW = '__new';
 const params = new URLSearchParams(location.search);
 let photo = null;   // the prepared image Blob
+let drawn = false;  // true when AI drew it, false when it's a real photo
 
 /* --- which book? --- */
 
@@ -70,6 +72,7 @@ async function usePhoto(file) {
   } catch {
     return showError("That photo couldn't be read. Try a JPG or PNG.");
   }
+  drawn = false;
   if (preview.src) URL.revokeObjectURL(preview.src);
   preview.src = URL.createObjectURL(photo);
   preview.hidden = false;
@@ -77,7 +80,15 @@ async function usePhoto(file) {
   showError('');
 }
 
-fileInput.addEventListener('change', () => usePhoto(fileInput.files[0]));
+// a real photo replaces any drawing, so the description starts over
+function useOwnPhoto(file) {
+  if (!file) return;
+  description = '';
+  askForChange(false);
+  usePhoto(file);
+}
+
+fileInput.addEventListener('change', () => useOwnPhoto(fileInput.files[0]));
 
 // drag a photo straight onto the page
 sheet.addEventListener('dragover', (e) => { e.preventDefault(); sheet.classList.add('is-dragging'); });
@@ -85,7 +96,64 @@ sheet.addEventListener('dragleave', () => sheet.classList.remove('is-dragging'))
 sheet.addEventListener('drop', (e) => {
   e.preventDefault();
   sheet.classList.remove('is-dragging');
-  usePhoto(e.dataTransfer.files[0]);
+  useOwnPhoto(e.dataTransfer.files[0]);
+});
+
+/* --- no photo: describe it and have it drawn --- */
+
+// Once there is a drawing, the same box asks what to change about it.
+let description = '';   // what the current drawing shows
+const drawText = $('draw-text');
+const drawGo = $('draw-go');
+const drawNote = $('draw-note');
+
+$('draw').hidden = !canDraw;
+
+$('draw-open').addEventListener('click', () => {
+  const opening = $('draw-panel').hidden;
+  $('draw-panel').hidden = !opening;
+  $('draw-open').setAttribute('aria-expanded', opening);
+  sheet.parentElement.classList.toggle('is-describing', opening);
+  if (!opening) return;
+  if (!description && !drawText.value) drawText.value = $('name').value.trim();
+  drawText.focus();
+});
+
+function askForChange(isChange) {
+  $('draw-label').textContent = isChange ? 'Change something' : 'Describe it';
+  drawText.placeholder = isChange ? 'Make it older, with a crack in the handle' : 'A blue teapot with a chipped spout';
+  drawGo.textContent = isChange ? 'Draw it again' : 'Draw it';
+}
+
+async function draw() {
+  const request = drawText.value.trim();
+  if (!request) {
+    drawNote.textContent = description ? 'Say what to change first.' : 'Describe the object first.';
+    return drawText.focus();
+  }
+
+  drawGo.disabled = saveBtn.disabled = true;
+  sheet.classList.add('is-drawing');
+  drawNote.textContent = 'Drawing… this can take half a minute.';
+  try {
+    const next = description ? await changeDescription(description, request) : request;
+    await usePhoto(await drawObject(next));
+    drawn = true;
+    description = next;
+    drawText.value = '';
+    askForChange(true);
+    drawNote.textContent = `Drawn from: ${next}`;
+  } catch (err) {
+    if (!(err instanceof DrawError)) console.error(err);
+    drawNote.textContent = err instanceof DrawError ? err.message : "That didn't work. Try again.";
+  }
+  sheet.classList.remove('is-drawing');
+  drawGo.disabled = saveBtn.disabled = false;
+}
+
+drawGo.addEventListener('click', draw);
+drawText.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!drawGo.disabled) draw(); }
 });
 
 /* --- focus: how blurred the memory is --- */
@@ -110,7 +178,7 @@ form.addEventListener('submit', async (e) => {
   const bookTitle = $('book-title').value.trim();
   const name = $('name').value.trim();
 
-  if (!photo) return showError('Add a photo of the object first.');
+  if (!photo) return showError(canDraw ? 'Add a photo of the object first, or have it drawn.' : 'Add a photo of the object first.');
   if (isNew && !bookTitle) { $('book-title').focus(); return showError('Give your new book a name.'); }
   if (!name) { $('name').focus(); return showError('What is the object called?'); }
 
@@ -124,6 +192,7 @@ form.addEventListener('submit', async (e) => {
       memory: $('memory').value.trim(),
       date: $('date').value,
       image: photo,
+      drawn,
       focus: Number(focus.value),
     });
     location.href = `books.html?added=${encodeURIComponent(bookId)}`;

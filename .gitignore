@@ -1,1 +1,4 @@
 .DS_Store
+
+# the class API key: never publish it
+js/key.js

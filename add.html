@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="paper-page">
 
@@ -32,6 +32,7 @@
             <span>Drop a photo<br>of the object here</span>
             <b>or choose one</b>
           </span>
+          <span class="sheet__drawing" aria-hidden="true"></span>
           <span class="sheet__replace">Click to change photo</span>
         </label>
 
@@ -40,6 +41,17 @@
           <input type="range" id="focus" min="0" max="12" step="0.5" value="5" aria-describedby="focus-hint">
         </label>
         <p class="visually-hidden" id="focus-hint">How blurred the object looks on its page. Hover the page to see the photo clearly.</p>
+
+        <!-- For an object with no photo: js/draw.js has AI draw it -->
+        <div class="draw" id="draw" hidden>
+          <button class="draw__open" type="button" id="draw-open" aria-expanded="false" aria-controls="draw-panel">No photo? Have it drawn</button>
+          <div class="draw__panel field" id="draw-panel" hidden>
+            <label for="draw-text" id="draw-label">Describe it</label>
+            <textarea id="draw-text" maxlength="600" placeholder="A blue teapot with a chipped spout" aria-describedby="draw-note"></textarea>
+            <button class="btn btn--ink" type="button" id="draw-go">Draw it</button>
+            <p class="draw__note" id="draw-note" role="status">Only this description is sent to the AI.</p>
+          </div>
+        </div>
       </div>
 
       <!-- Right: what it is and why it matters -->
@@ -83,9 +95,9 @@
   </main>
 
   <footer class="footer">
-    <p>Objects is kept in this browser only. Nothing is uploaded.</p>
+    <p>Your books are kept in this browser only. Photos are never uploaded.</p>
   </footer>
 
-  <script type="module" src="js/add.js"></script>
+  <script type="module" src="js/add.js?v=2"></script>
 </body>
 </html>

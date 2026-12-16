@@ -619,7 +619,7 @@ a { color: inherit; }
     0 1px 1px rgba(0,0,0,.1), 0 22px 40px -22px rgba(0,0,0,.55);
   cursor: pointer;
   overflow: hidden;
-  transition: box-shadow .3s;
+  transition: box-shadow .3s, height .6s cubic-bezier(.2, .7, .2, 1);
 }
 
 .sheet img {
@@ -695,6 +695,56 @@ a { color: inherit; }
   color: var(--ink-soft);
 }
 .focus input { width: 160px; accent-color: var(--ink); }
+
+/* No photo? Describe the object and AI draws it */
+.draw { width: 260px; text-align: center; }
+.draw__open {
+  padding: 0 0 7px;
+  border: 0;
+  background: var(--pencil) bottom / 100% 6px no-repeat;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.draw__panel { margin: 14px 0 0; text-align: left; }
+/* the sheet makes room, so you can watch the drawing arrive as you write */
+.add__left.is-describing .sheet { height: min(50vh, 520px); }
+.draw .draw__panel textarea { --line: 26px; min-height: calc(var(--line) * 2); font-size: 14px; }
+.draw__panel .btn { justify-self: start; margin-top: 8px; padding: 10px 18px; }
+.draw__panel .btn[disabled] { opacity: .5; cursor: progress; }
+.draw__note { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+
+/* while it is being drawn, a soft shadow gathers on the paper */
+.sheet__drawing {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 48% 52% 45% 55%;
+  background: radial-gradient(closest-side, rgba(58, 55, 51, .75), rgba(58, 55, 51, .25) 60%, transparent);
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s;
+}
+.sheet.is-drawing .sheet__drawing { opacity: .6; animation: gather 3.6s ease-in-out infinite alternate; }
+.sheet.is-drawing .sheet__hint > span,
+.sheet.is-drawing .sheet__hint > b { visibility: hidden; }
+.sheet.is-drawing img { opacity: .15; }
+.sheet img { transition: filter .7s cubic-bezier(.2, .7, .2, 1), opacity .8s; }
+
+@keyframes gather {
+  from { transform: scale(.7) rotate(-8deg); }
+  to   { transform: scale(1.15) rotate(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet.is-drawing .sheet__drawing { animation: none; }
+}
 
 .add__right { padding-top: 12px; }
 

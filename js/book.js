@@ -69,7 +69,7 @@ function indexPage(objects, from, side, b) {
 const objectPage = (o, k) => `
   <div class="pg pg--obj" style="--focus-blur: ${o.focus ?? 5}px">
     <p class="pg__head">${esc(o.name)}</p>
-    <div class="pg__photo"><img src="${o.url}" alt="Photo of ${esc(o.name)}"></div>
+    <div class="pg__photo"><img src="${o.url}" alt="${o.drawn ? 'Drawing' : 'Photo'} of ${esc(o.name)}"></div>
     <div class="pg__foot">
       <p class="pg__meta"><span class="pg__num">${String(k).padStart(2, '0')}</span><span class="pg__date">${longDate(o.date)}</span></p>
       <p class="pg__memory">${esc(o.memory)}</p>
