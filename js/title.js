@@ -3,12 +3,11 @@
 
    How it works:
    1. Draw the title crisply onto a hidden canvas.
-   2. Shrink copies of it to 1/k size. Scaling a tiny copy back
-      up WITH smoothing gives a soft blur; scaling it up WITHOUT
-      smoothing gives chunky pixel blocks. (This works in every
-      browser, unlike ctx.filter, which older Safari ignores.)
-   3. Paint the soft layers, then stamp a few rectangles of the
-      pixelated layer on top, like a bad photocopy or scan.
+   2. Make blurred copies of it with a hand-written Gaussian blur,
+      which works the same in every browser (Safari ignores the
+      canvas's built-in one, ctx.filter).
+   3. Paint the soft layers on top of each other. (Optional: stamp
+      pixelated patches on top, like a bad scan. Off by default.)
    4. Where the cursor is, a "lens" brings the letters into focus.
    ---------------------------------------------------------- */
 
@@ -53,32 +52,65 @@ function shrink(src, k) {
   return c;
 }
 
-// Smooth blur: halve the image several times, then double it back up.
-// Each halving averages neighbouring pixels, so the result is soft
-// instead of blocky. Roughly a blur of `radius` pixels.
-const nativeBlur = typeof document.createElement('canvas').getContext('2d').filter === 'string';
-
+// A true Gaussian blur, worked out by hand so it looks the same (and just
+// as smooth) in every browser. Some, like Safari, can't blur a canvas
+// themselves, and simply stretching a tiny copy back up leaves stair-steps.
+//
+// The title is one flat colour, so only its transparency needs blurring.
+// The work happens on a slightly smaller copy to stay fast, but never so
+// small that its pixels show when it is scaled back up.
 function softBlur(src, radius) {
-  // Best: the browser's own Gaussian blur (silky smooth)
-  if (nativeBlur) {
-    const c = makeCanvas(src.width, src.height);
-    const g = c.getContext('2d');
-    g.filter = `blur(${radius / 2}px)`;
-    g.drawImage(src, 0, 0);
-    return c;
+  const sigma = Math.max(0.5, radius / 2);
+
+  let small = src, k = 1;
+  while (sigma / (k * 2) >= 2.2) { small = shrink(small, 2); k *= 2; }
+  if (small === src) small = shrink(src, 1);   // a copy, so the original stays crisp
+
+  const { width: w, height: h } = small;
+  const g = small.getContext('2d');
+  const img = g.getImageData(0, 0, w, h);
+  let alpha = new Float32Array(w * h);
+  for (let i = 0; i < alpha.length; i++) alpha[i] = img.data[i * 4 + 3];
+
+  // how much each neighbour counts: a bell curve that adds up to 1
+  const s = sigma / k;
+  const reach = Math.ceil(s * 3);
+  const bell = Array.from({ length: reach * 2 + 1 }, (_, i) => Math.exp(-((i - reach) ** 2) / (2 * s * s)));
+  const total = bell.reduce((sum, v) => sum + v, 0);
+
+  // blur along rows, then along columns
+  const blurLines = (input, lines, length, lineStep, step) => {
+    const out = new Float32Array(input.length);
+    for (let l = 0; l < lines; l++) {
+      for (let i = 0; i < length; i++) {
+        const from = Math.max(0, i - reach);
+        const to = Math.min(length - 1, i + reach);
+        let sum = 0;
+        for (let j = from; j <= to; j++) sum += input[l * lineStep + j * step] * bell[j - i + reach];
+        out[l * lineStep + i * step] = sum / total;
+      }
+    }
+    return out;
+  };
+  alpha = blurLines(alpha, h, w, w, 1);
+  alpha = blurLines(alpha, w, h, 1, w);
+
+  for (let i = 0; i < alpha.length; i++) img.data[i * 4 + 3] = alpha[i];
+  g.putImageData(img, 0, 0);
+  g.globalCompositeOperation = 'source-in';    // re-ink whatever is visible
+  g.fillStyle = INK;
+  g.fillRect(0, 0, w, h);
+
+  // back to full size in gentle doublings
+  while (k > 1) {
+    k /= 2;
+    const up = k === 1 ? makeCanvas(src.width, src.height) : makeCanvas(src.width / k, src.height / k);
+    const u = up.getContext('2d');
+    u.imageSmoothingQuality = 'high';
+    u.drawImage(small, 0, 0, up.width, up.height);
+    small = up;
   }
-  // Fallback for older browsers: halve and double back up
-  const steps = Math.max(1, Math.round(Math.log2(radius)));
-  let c = src;
-  for (let i = 0; i < steps; i++) c = shrink(c, 2);
-  for (let i = 0; i < steps; i++) {
-    const up = makeCanvas(c.width * 2, c.height * 2);
-    const g = up.getContext('2d');
-    g.imageSmoothingQuality = 'high';
-    g.drawImage(c, 0, 0, up.width, up.height);
-    c = up;
-  }
-  return c;
+  return small;
 }
 
 function rand(min, max) { return min + Math.random() * (max - min); }
