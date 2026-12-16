@@ -20,16 +20,13 @@ const API = 'https://cse2004.com/api/openai';
 const CHECK_EVERY = 3000;        // ms; the queue is shared, so don't check more often
 const GIVE_UP_AFTER = 120000;    // ms
 
-/* The key lives in js/key.js, which is listed in .gitignore so it is
-   never published. That means drawing only works on your own computer:
-   the live site has no key, so it doesn't offer to draw. */
-const onMyComputer = ['localhost', '127.0.0.1'].includes(location.hostname);
-export const canDraw = onMyComputer;
-
+/* The class key lives in js/key.js. It is a class key with its own small
+   limits (5 pictures a minute, 250 a day), published with the
+   instructor's OK so drawing works on the live site. */
 async function getKey() {
   const { CLASS_KEY } = await import('./key.js').catch(() => ({}));
-  if (!CLASS_KEY) throw new DrawError('Paste your class key into js/key.js, save it, then reload this page.');
-  return CLASS_KEY;
+  if (!CLASS_KEY) throw new DrawError("Drawing isn't set up yet: js/key.js has no class key in it.");
+  return CLASS_KEY.trim();
 }
 
 // An error whose message is written for the person using the site
@@ -47,7 +44,7 @@ async function call(path, body) {
   } catch {
     throw new DrawError("Couldn't reach the drawing service. Check your connection and try again.");
   }
-  if (response.status === 401) throw new DrawError("The class key wasn't accepted. Check it in js/key.js.");
+  if (response.status === 401) throw new DrawError("The class key wasn't accepted.");
   if (response.status === 429) throw new DrawError('Too many drawings at once. Wait a minute, then try again.');
   if (!response.ok) throw new DrawError("The drawing service couldn't do that. Try describing it differently.");
   return response.json();

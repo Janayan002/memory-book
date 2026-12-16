@@ -8,7 +8,7 @@
 
 import { listBooks, createBook, addObject } from './store.js';
 import { esc } from './zine.js';
-import { canDraw, drawObject, changeDescription, DrawError } from './draw.js';
+import { drawObject, changeDescription, DrawError } from './draw.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const form = $('add-form');
@@ -107,8 +107,6 @@ const drawText = $('draw-text');
 const drawGo = $('draw-go');
 const drawNote = $('draw-note');
 
-$('draw').hidden = !canDraw;
-
 $('draw-open').addEventListener('click', () => {
   const opening = $('draw-panel').hidden;
   $('draw-panel').hidden = !opening;
@@ -178,7 +176,7 @@ form.addEventListener('submit', async (e) => {
   const bookTitle = $('book-title').value.trim();
   const name = $('name').value.trim();
 
-  if (!photo) return showError(canDraw ? 'Add a photo of the object first, or have it drawn.' : 'Add a photo of the object first.');
+  if (!photo) return showError('Add a photo of the object first, or have it drawn.');
   if (isNew && !bookTitle) { $('book-title').focus(); return showError('Give your new book a name.'); }
   if (!name) { $('name').focus(); return showError('What is the object called?'); }
 
