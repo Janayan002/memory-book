@@ -10,6 +10,16 @@
    and page p sits on leaf floor(p / 2): even pages are fronts,
    odd pages are backs. So every spread shows two objects, side
    by side, each with its photo above and its words below.
+
+   Generated with Claude Code, from my prompts:
+   - "maybe make an menu/index page with some of the object i
+     upload, and then for each individual page, show one item
+     and the writing"
+   - "use this as reference for inner page design"
+   - "i want each item (for example wallet) to only take up
+     one page inside the book, with image up there and then
+     description under"
+   - "date too"
    ---------------------------------------------------------- */
 
 import { getBook, listObjects } from './store.js';

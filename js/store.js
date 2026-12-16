@@ -11,6 +11,11 @@
      objects  { id, bookId, name, memory, date, image (Blob),
                 focus, drawn (true if AI made the picture),
                 createdAt }
+
+   Generated with Claude Code, from my prompts:
+   - "where when you click you can see different books you
+     have made"
+   - "and add object to the book you pick"
    ---------------------------------------------------------- */
 
 const DB_NAME = 'objects-memory-book';

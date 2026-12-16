@@ -1,5 +1,12 @@
 /* ----------------------------------------------------------
    My books: every book you've made, laid out on the table
+
+   Generated with Claude Code, from my prompts:
+   - "change the heading to just My books"
+   - "where when you click you can see different books you
+     have made"
+   - "I want it to open to pages when i click on the book i
+     made"
    ---------------------------------------------------------- */
 
 import { listBooks, listObjects } from './store.js';

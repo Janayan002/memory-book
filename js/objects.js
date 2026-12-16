@@ -5,6 +5,9 @@
    pages have something to show. Swap each `art` for a real
    photo (`image: 'img/chair.jpg'`) once you have them. The blur
    is done in CSS, so a photo gets the same treatment.
+
+   Generated with Claude Code, from my prompts:
+   - "and below will be objects, blurred out like this image"
    ---------------------------------------------------------- */
 
 const ink = '#2b2926';

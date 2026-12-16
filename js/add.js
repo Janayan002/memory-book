@@ -4,6 +4,14 @@
    Reached two ways:
      add.html?new=1        from "Create my book" / "+ New book"
      add.html?book=<id>    from "+ Add an object" on the shelf
+
+   Generated with Claude Code, from my prompts:
+   - "once you click on that button, you can add an object"
+   - "and add object to the book you pick"
+   - "If they dont have a photo of the image, they can also
+     describe the object, and ai would generate a image for
+     that object (viewer can change it by talking to the ai
+     model)"
    ---------------------------------------------------------- */
 
 import { listBooks, createBook, addObject } from './store.js';

@@ -9,6 +9,13 @@
    3. Paint the soft layers on top of each other. (Optional: stamp
       pixelated patches on top, like a bad scan. Off by default.)
    4. Where the cursor is, a "lens" brings the letters into focus.
+
+   Generated with Claude Code, from my prompts:
+   - "first i want to build a landing page, with the title in
+     a similar font, a little blurred saying Objects"
+   - "why is the title so pixelized"
+   - "I think i want a very soft blur"
+   - "make the title Objects look a little less pixelated"
    ---------------------------------------------------------- */
 
 const TITLE = 'Objects';

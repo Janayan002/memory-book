@@ -27,4 +27,7 @@ The class key is in `js/key.js`. It is limited to 5 pictures a minute and 250 a 
 
 ## Credits
 
-Built with help from Claude Code (Anthropic).
+- **Idea, design direction and references:** mine. I described what I wanted, chose the references, and gave feedback on each version.
+- **Code:** generated with [Claude Code](https://claude.com/claude-code) (Anthropic) from my prompts. Each file starts with the main prompts behind it, with spelling tidied.
+- **Drawings and change requests on the add page:** OpenAI, through the class APIs.
+- **Fonts:** Mrs Saint Delafield, Courier Prime and Instrument Serif, from Google Fonts.

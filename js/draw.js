@@ -11,9 +11,12 @@
      3. download the picture   (the class server deletes it after
                                 a day; the book keeps its own copy)
 
-   Generated with Claude Code, from the prompts: "generate AI image
-   for objects without a photo, changeable by talking to the AI",
-   "yes add API".
+   Generated with Claude Code, from my prompts:
+   - "If they dont have a photo of the image, they can also
+     describe the object, and ai would generate a image for
+     that object (viewer can change it by talking to the ai
+     model)"
+   - "we can use these class apis"
    ---------------------------------------------------------- */
 
 const API = 'https://cse2004.com/api/openai';

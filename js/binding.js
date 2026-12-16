@@ -17,6 +17,16 @@
 
    Scroll back up and it all plays in reverse, for free,
    because everything is computed from p.
+
+   Generated with Claude Code, from my prompts:
+   - "it will show an animation of them all being bound
+     together into a book/zine"
+   - "change the red binding lines to short white binding
+     lines so it is less obvious and looks more natural"
+   - "I want to make the book appear thinner, the word Object
+     farther from the binding lines"
+   - "when scrolling down, make the images appear earlier, and
+     slower"
    ---------------------------------------------------------- */
 
 import { objects } from './objects.js';

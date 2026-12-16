@@ -1,5 +1,11 @@
 /* ----------------------------------------------------------
    The zine: shared by the home page demo and the shelf
+
+   Generated with Claude Code, from my prompts:
+   - "make the binding line look more natural?"
+   - "keep 006 object but make it smaller and black"
+   - "make the word Objects on the cover a little more
+     visible"
    ---------------------------------------------------------- */
 
 // User text goes into HTML, so escape it first
